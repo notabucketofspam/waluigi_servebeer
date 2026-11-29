@@ -91,6 +91,7 @@ function alert_II(msg){
   var dog = document.createElement('dialog');
   var okb = document.createElement("button");
   okb.classList.add('alert_II');
+  okb.textContent = "OK";
   okb.addEventListener('click',function(ev){ev?.target?.parentElement?.close();},{once:true});
   dog.innerHTML = "";
   dog.insertAdjacentHTML('beforeend', msg);
