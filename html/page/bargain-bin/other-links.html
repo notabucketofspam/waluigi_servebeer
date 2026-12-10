@@ -21,6 +21,15 @@
 	#bhorts {
 		padding-left: 16px;
 	}
+  #bhorts h4 {
+    margin-bottom:0;
+    margin-top:12pt;
+  }
+  #bhorts li:first-of-type h4{
+    margin-bottom:0;
+    margin-top:0;
+  }
+  
 </style>
 </head>
 <body>
@@ -85,12 +94,14 @@ async function reality() {
 
 	// actually append them to the page
 	Array.from(contract.body.children).forEach(A => {
-		const icon_perchance = A.getAttribute('ICON');
-		A.insertAdjacentHTML('afterbegin', `<img src="${icon_perchance??''}" width="16" height="16" alt="" />`);
-		A.removeAttribute('ICON');
-		A.setAttribute('target', '_blank');
-		A.setAttribute('rel', 'noopener');
-		A.classList.add('bhortcut');
+    if (A instanceof HTMLAnchorElement){
+      const icon_perchance = A.getAttribute('ICON');
+      A.insertAdjacentHTML('afterbegin', `<img src="${icon_perchance??''}" width="16" height="16" alt="" />`);
+      A.removeAttribute('ICON');
+      A.setAttribute('target', '_blank');
+      A.setAttribute('rel', 'noopener');
+      A.classList.add('bhortcut');
+    }
 		const lizard = document.createElement('li');		
 		lizard.appendChild(A);
 		bhortment.appendChild(lizard);
