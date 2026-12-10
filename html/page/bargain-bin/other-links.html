@@ -65,6 +65,15 @@
 </div>
 <script src="/js/everything.js"></script>
 <script>
+function bhounder() {
+  const bhounds = window.sessionStorage.getItem(location.pathname + "::bhounds");
+  const bhorts = document.getElementById('bhorts');
+  if (typeof bhounds === 'string' && bhorts instanceof HTMLElement) {
+    bhorts.style.minHeight = bhounds;
+  }
+}
+bhounder();
+
 async function reality() {
 	// get the resources
 	const res = await fetch('/page/bargain-bin/linktargets.html');
@@ -77,7 +86,7 @@ async function reality() {
 	// actually append them to the page
 	Array.from(contract.body.children).forEach(A => {
 		const icon_perchance = A.getAttribute('ICON');
-		A.insertAdjacentHTML('afterbegin', `<img src="${icon_perchance??''}"/>`);
+		A.insertAdjacentHTML('afterbegin', `<img src="${icon_perchance??''}" width="16" height="16" alt="" />`);
 		A.removeAttribute('ICON');
 		A.setAttribute('target', '_blank');
 		A.setAttribute('rel', 'noopener');
@@ -87,7 +96,14 @@ async function reality() {
 		bhortment.appendChild(lizard);
 	});
 	bhorts.appendChild(bhortment);
-	window.scrollTo(0, nowtop);
+  setTimeout(function(){
+    if (bhorts){
+      const bhounds = bhorts.getBoundingClientRect().height;
+      window.sessionStorage.setItem(location.pathname + "::bhounds", String(bhounds) + "px");
+      bhounder();
+    }
+  });
+	//window.scrollTo(0, nowtop);
 }
 reality();
 
