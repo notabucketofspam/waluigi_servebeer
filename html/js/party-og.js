@@ -331,8 +331,8 @@ var current_filetype = ".mp3";
 
 function toggle_audio_text(force) {
 	var audio_button = document.getElementById("audio_button"); if (!audio_button) return;
-  audio_button.classList.toggle("active", force);
-  if (audio_button.classList.contains("active")) {
+  toggleClass(audio_button, "active", force);
+  if (hasClass(audio_button, "active")) {
     audio_button.setAttribute("value", "Get it outta here");
   } else {
     audio_button.setAttribute("value", "Insert mixtape");
@@ -341,8 +341,13 @@ function toggle_audio_text(force) {
 function set_audio_playing() {
 	var audio_button = document.getElementById("audio_button"); if (!audio_button) return;
   var audio_player = document.getElementById("audio_player");	if (!audio_player) return;
-  if (audio_button.classList.contains("active")){
-    audio_player.play()['catch'](function(){});
+  if (hasClass(audio_button, "active")) {
+    if (audio_player.play) {
+      var playPromise = audio_player.play();
+      if (playPromise && playPromise['catch']) {
+        playPromise['catch'](function () {});
+      }
+    }
     toggle_playing_class(true);
   } else {
     audio_player.pause();
@@ -351,8 +356,12 @@ function set_audio_playing() {
 }
 function toggle_playing_class(force) {
   var track_list_now = document.getElementById("track_list_now");
-  if (track_list_now)
-  track_list_now.querySelector(".very_active").classList.toggle("playing", force);
+  if (track_list_now) {
+		var very_active_el = SIGMA_getElementByTagEtClassName('li', 'very_active', track_list_now);
+    if (very_active_el) {
+      toggleClass(very_active_el, "playing", force);
+    }
+  }
 }
 
 function toggle_very_active(force) {
@@ -360,7 +369,7 @@ function toggle_very_active(force) {
   if (!track_list_now) return;
   var now_tracks = track_list_now.getElementsByTagName("li");
   if (now_tracks[jukebox_track_index])
-  now_tracks[jukebox_track_index].classList.toggle("very_active", force);
+  toggleClass(now_tracks[jukebox_track_index], "very_active", force);
   if (force)
     now_tracks[jukebox_track_index].scrollIntoView({block:"nearest",inline:"nearest"});
 }
@@ -496,7 +505,7 @@ function click_tracklistnow(ev) {
   }
 }
 function specify_track(el){
-  if (el.classList.contains("very_active")){
+  if (hasClass(el, "very_active")){
     toggle_audio_text();
     set_audio_playing()
   } else {

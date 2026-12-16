@@ -14,11 +14,12 @@ zone\
   }
 
   // the footer
+  document.createElement('footer');
   var the_date_we_want = document.lastModified;
   if (Date.prototype.toISOString) {
     the_date_we_want = (new Date(document.lastModified)).toISOString()
   }
-  document.documentElement.insertAdjacentHTML("beforeend",
+  document.body.insertAdjacentHTML("beforeend",
 '<footer><hr/>\
 <div style="text-align: center;">\
 Bar Stool Committee &#169; 2017&ndash;'+(new Date().getFullYear())+'<br/>\
@@ -292,6 +293,38 @@ function SIGMA_getElementByTagEtClassName(tag, className, root) {
     }
   }
   return null;
+}
+
+function hasClass(el, cls) {
+  return (' ' + el.className + ' ').indexOf(' ' + cls + ' ') !== -1;
+}
+function addClass(el, cls) {
+  if (!hasClass(el, cls)) {
+    el.className = el.className ? el.className + ' ' + cls : cls;
+  }
+}
+function removeClass(el, cls) {
+  if (hasClass(el, cls)) {
+    var re = new RegExp('(\\s|^)' + cls + '(\\s|$)', 'g');
+    el.className = el.className.replace(re, ' ').replace(/^\s+|\s+$/g, '');
+  }
+}
+function toggleClass(el, cls, force) {
+  if (typeof force === 'boolean') {
+    if (force) {
+      addClass(el, cls);
+    } else {
+      removeClass(el, cls);
+    }
+    return force;
+  }
+  if (hasClass(el, cls)) {
+    removeClass(el, cls);
+    return false;
+  } else {
+    addClass(el, cls);
+    return true;
+  }
 }
 /*
     STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE
