@@ -469,6 +469,7 @@ function selcho_onchange(ev) {
 }
 function smap(s,i){return '<li value="'+(i+1)+'" class>'+(s.replace(nurnex,""))+'</li>';};
 function selcho_playlist(nemo){
+  if (!album||!album[nemo])return;
   jukebox_track_list = album[nemo].track_list;
   current_prefix = album[nemo].prefix;
   current_filetype = album[nemo].filetype;
