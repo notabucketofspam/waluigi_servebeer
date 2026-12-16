@@ -12,7 +12,6 @@ function insertTheCookieBanner() {
   }
   pulljar();
 }
-onPageReady(insertTheCookieBanner);
 /**@type string[]*/
 var cookizza_memes = [
   "I would have used your cookies, but the dog beat me over the fence.",
@@ -67,7 +66,7 @@ if (window.whichStorage) {
   used = JSON.parse(window.whichStorage.getItem('used')) || [];
 }
 function pulljar() {
-  if (!used.includes) {
+  if (!used || !used.includes) {
     // fix for those ie6 folks out there
     setjar(rui(cookizza_memes.length));
     return;
@@ -105,4 +104,5 @@ function realhideme() {
   var jug = document.getElementById('jug');if (jug)
   jug.setAttribute('style', 'display:none !important;');
 }
+onPageReady(insertTheCookieBanner);
 

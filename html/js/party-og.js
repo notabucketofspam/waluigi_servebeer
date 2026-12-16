@@ -186,7 +186,7 @@ function FEATURE_partyInit() {
 function dont_do_that(ev) {
   ev.preventDefault();
 }
-onPageReady(FEATURE_partyInit);
+
 /*
     FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS
 */
@@ -630,3 +630,5 @@ var album = {
   }
 }
 
+// everyone's favorite logistics simulator
+onPageReady(FEATURE_partyInit);

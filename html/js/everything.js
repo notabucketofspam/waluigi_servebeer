@@ -35,7 +35,7 @@ Last-Modified: <span id="Last-Modified">' + the_date_we_want + '</span>\
   if (document.head&& document.head.querySelector&& !document.head.querySelector("meta[charset]"))
     document.head.insertAdjacentHTML('afterbegin','<meta charset="utf-8" />');
 }
-onPageReady(insert_high_quality_html);
+
 /*
     BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER
 */
@@ -74,7 +74,7 @@ function move_party(ev){
     }
   }
 }
-onPageReady(insert_burger_html);
+
 /*
     MORE STUFF    MORE STUFF    MORE STUFF    MORE STUFF    MORE STUFF    MORE STUFF    MORE STUFF    MORE STUFF
 */
@@ -220,7 +220,6 @@ function checkIfBargainBin() {
   }
 }
 window.checkIfBargainBin = checkIfBargainBin;
-onPageReady(checkIfBargainBin);
 
 /**
  * @param {string} functionName 
@@ -458,3 +457,11 @@ if (window.localStorage && window.sessionStorage && window.JSON && Object.define
   window.whichStorage = new WhichStorage();
 }
 
+/*
+    we have to do the onPageReady down here for logistical reasons
+*/
+onPageReady(function () {
+  insert_high_quality_html();
+  insert_burger_html();
+  checkIfBargainBin();
+});
