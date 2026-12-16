@@ -255,8 +255,27 @@ function loadScript(url, callback) {
   var head = document.getElementsByTagName('head')[0];
   head.appendChild(script);
 }
-if (UPSTANDING_CITIZEN){
-  loadScript('/js/modern-kitchen.js', function () {});  
+
+if (!window.requestAnimationFrame) {
+  window.requestAnimationFrame = function (callback) {
+    return setTimeout(function () {
+      callback(new Date().getTime());
+    }, 16);
+  };
+}
+if (!window.cancelAnimationFrame) {
+  window.cancelAnimationFrame = function (id) {
+    clearTimeout(id);
+  };
+}
+function waitFor(checkFn, callback) {
+  if (checkFn()) {
+    callback();
+  } else {
+    setTimeout(function () {
+      waitFor(checkFn, callback);
+    }, 50);
+  }
 }
 
 function onPageReady(fn) {
@@ -465,3 +484,6 @@ onPageReady(function () {
   insert_burger_html();
   checkIfBargainBin();
 });
+if (UPSTANDING_CITIZEN) {
+  loadScript('/js/modern-kitchen.js', function () {});
+}

@@ -82,6 +82,11 @@ async function chefinate() {
       } else {
         // this shouldn't happen
       }
+      // same thing for modern-kitchen
+      let modernkitchen = document.querySelector('script[src="/js/modern-kitchen.js"]');
+      if (modernkitchen) {
+        document.body.insertBefore(modernkitchen, null);
+      } else {/*unreachable (probably) */}
 
       // find any spare scripts in the head
 			let spareScriptParts = Array.from(document.head.querySelectorAll('script[src]'));
