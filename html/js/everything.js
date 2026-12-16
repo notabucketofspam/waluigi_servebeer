@@ -6,8 +6,8 @@ function insert_high_quality_html(){
   document.body.insertAdjacentHTML("afterbegin",
 '<a href="/" id="return_steak" class="steak_corner" draggable="false">\
 Return to the \
-<img src="/resource/steak8.gif" alt="STEAK" class="steak_gif" draggable="false"/>\
-zone\
+  <img src="/resource/steak8.gif" alt="STEAK" class="steak_gif" draggable="false"/>\
+  zone\
 </a>');
   if (document.getElementById('welcome_steak')) {
     document.getElementById('return_steak').setAttribute('hidden', '');
