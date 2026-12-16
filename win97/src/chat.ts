@@ -10,9 +10,9 @@ import {
 
 
 const stolenSound = {
-  join: 'MLG/Discord%20join%20voice%20chat',
-  leave: 'MLG/Discord%20leave%20voice%20chat',
-  disconnect: 'MLG/Discord%20disconnect%20voice%20chat',
+  join: '/page/soundboard/opodes/MLG/Discord%20join%20voice%20chat.opus',
+  leave: '/page/soundboard/opodes/MLG/Discord%20leave%20voice%20chat.opus',
+  disconnect: '/page/soundboard/opodes/MLG/Discord%20disconnect%20voice%20chat.opus',
 };
 // 1. Initialize the Room
 const room = new Room();
@@ -197,32 +197,5 @@ room.on(RoomEvent.ActiveSpeakersChanged, (speakers: Participant[]) => {
   // and the function above will read everyone's current .isSpeaking status.
   updateParticipantList();
 });
-class WinMediaPlayer {
-	auxcord: AudioContext;
-	gainode: GainNode;
-	soundbuffers: Map<string, AudioBuffer>;
-
-  constructor () {
-		this.auxcord = new AudioContext();
-		this.gainode = new GainNode(this.auxcord, {gain: 0.2});
-    this.gainode.connect(this.auxcord.destination);
-		this.soundbuffers = new Map();
-  }
-  async gimmefile(fname: string) {
-    var far = await fetch(`https://waluigi-servebeer.com/page/soundboard/opodes/${fname}.opus`);
-    var bar = await far.arrayBuffer();
-    var dar = await this.auxcord.decodeAudioData(bar);
-    this.soundbuffers.set(fname, dar);
-    return dar;
-  }
-  async beep(fname: string) {
-    var somebuffer = this.soundbuffers.get(fname);
-    if (typeof somebuffer === 'undefined') {
-      somebuffer = await this.gimmefile(fname);
-    }
-    var someabsn = new AudioBufferSourceNode(this.auxcord, {buffer: somebuffer});
-    someabsn.connect(this.gainode);
-    someabsn.start();
-  }
-}
-const wmp = new WinMediaPlayer();
+import MediaPlayer from '@notabucketofspam/mediaplayer';
+const wmp = new MediaPlayer();

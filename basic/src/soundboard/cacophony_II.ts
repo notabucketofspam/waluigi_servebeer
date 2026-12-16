@@ -3,7 +3,7 @@ import "/page/soundboard/opodes/boards.js";
 
 import { post_storage, get_storage, check_online, rui } from "../NEO.js";
 
-import MediaPlayer from "../extern/MediaPlayer.js";
+import MediaPlayer from "@notabucketofspam/mediaplayer";
 const mediaPlayer = new MediaPlayer();
 
 // ============== ui controls

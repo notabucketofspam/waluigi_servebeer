@@ -1,5 +1,10 @@
 {
-  "include": ["./src/**/*"],
+  "exclude": [
+    "src/soundboard"
+  ],
+  "include": [
+    "src"
+  ],
   "compileOnSave": true,
   "compilerOptions": {
     "rootDir": "./src",

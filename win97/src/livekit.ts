@@ -1,4 +1,4 @@
-import MediaPlayer from './MediaPlayer';
+import MediaPlayer from '@notabucketofspam/mediaplayer';
 import {Room, RoomEvent, Track, createLocalAudioTrack, Participant, type AudioTrack} from 'livekit-client';
 
 var LIVEKIT_URL = 'wss://livekit.waluigi-servebeer.com';
