@@ -182,6 +182,8 @@ function FEATURE_partyInit() {
 
   // this is the end of the function
 }
+window.FEATURE_partyInit = FEATURE_partyInit;
+
 /**please, don't shake the lightbulb.*/
 function dont_do_that(ev) {
   ev.preventDefault();
@@ -190,6 +192,60 @@ function dont_do_that(ev) {
 /*
     FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS
 */
+
+// Functions stolen from Adafruit_NeoPixel
+function ANP_rainbow_rgb(set_hue, set_sat, set_val) {
+  var hue16 = Math.floor(((((set_hue % 360) + 360) % 360) / 360) * 65536);
+  var sat = (typeof set_sat === "number") ? set_sat : 255;
+  var val = (typeof set_val === "number") ? set_val : 255;
+
+  var c = ANP_color_hsv(hue16, sat, val);
+  var new_red =   (0xFF0000 & (c)) >>> 16;
+  var new_green = (0x00FF00 & (c)) >>>  8;
+  var new_blue =  (0x0000FF & (c)) >>>  0;
+  return "rgb(" + new_red + "," + new_green + "," + new_blue + ")";
+}
+function ANP_color_hsv(hue, sat, val) {
+  var r = (1 >>> 1), g = (1 >>> 1), b = (1 >>> 1);
+  hue = (hue * 1530 + 32768) / 65536;
+  if (hue < 510) {
+    b = 0;
+    if (hue < 255) {
+      r = 255;
+      g = hue;
+    } else {
+      r = 510 - hue;
+      g = 255;
+    }
+  } else if (hue < 1020) {
+    r = 0;
+    if (hue < 765) {
+      g = 255;
+      b = hue - 510;
+    } else {
+      g = 1020 - hue;
+      b = 255;
+    }
+  } else if (hue < 1530) {
+    g = 0;
+    if (hue < 1275) {
+      r = hue - 1020;
+      b = 255;
+    } else {
+      r = 255;
+      b = 1530 - hue;
+    }
+  } else {
+    r = 255;
+    g = b = 0;
+  }
+  var v1 = 1 + val;
+  var s1 = 1 + sat;
+  var s2 = 255 - sat;
+  return ((((((r * s1) >>> 8) + s2) * v1) & 0xff00) << 8) |
+          (((((g * s1) >>> 8) + s2) * v1) & 0xff00) |
+          (((((b * s1) >>> 8) + s2) * v1) >> 8);
+}
 var good_colors = window.CSS&& window.CSS.supports&& CSS.supports("background-color", "oklch(1 0.4 0)");
 if (good_colors) {
   var rainbow_rgb = function(h) {
@@ -197,7 +253,7 @@ if (good_colors) {
   };
 } else {
   var rainbow_rgb = function(h) {
-    return 'hsl('+h+' 100% 50%)';
+		return ANP_rainbow_rgb(h, 255, 255);
   };
 }
 
@@ -212,15 +268,26 @@ function toggle_cycling(ev){
     reset_funk();
     return;
   }
-  document.body.style.removeProperty("background-color");
-  long_int = long_int?cancelAnimationFrame(long_int):okfine(time_circle = document.timeline.currentTime);
+  document.body.style.backgroundColor = "";
+  if (long_int) {
+    // we are stopping the flow of colours
+    cancelAnimationFrame(long_int);
+		long_int = null;
+  } else {
+    // cycling just like me fr
+    time_circle = null;
+		long_int = window.requestAnimationFrame(okfine);
+  }
   now_cycling = !now_cycling;
 	var funk_button = document.getElementById("funk_button"); if (!funk_button) return;
   funk_button.value = now_cycling ? "Stop it's too much":"Start the party";
 }
 function okfine(timestamp) {
+  if (time_circle === null) {
+		time_circle = timestamp;
+  }
   var timescale = (timestamp - time_circle)*0.06;
-  time_circle = document.timeline.currentTime;
+  time_circle = timestamp;
   whatever+=cycle_amount*timescale/20;
   document.body.style.backgroundColor = rainbow_rgb(whatever);
   long_int = window.requestAnimationFrame(okfine);
@@ -631,4 +698,7 @@ var album = {
 }
 
 // everyone's favorite logistics simulator
-onPageReady(FEATURE_partyInit);
+onPageReady(function () {
+  waitFor(function () { return !!(document.getElementById('burgmenu_mp')); },
+    FEATURE_partyInit);
+});
