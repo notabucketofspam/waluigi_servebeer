@@ -31,10 +31,10 @@ Last-Modified: <span id="Last-Modified">' + the_date_we_want + '</span>\
   // some header things idk
   document.documentElement.removeAttribute("xmlns");
   document.documentElement.setAttribute("lang", "en");
-  if (document.head.querySelector&& !document.head.querySelector("meta[charset]"))
+  if (document.head&& document.head.querySelector&& !document.head.querySelector("meta[charset]"))
     document.head.insertAdjacentHTML('afterbegin','<meta charset="utf-8" />');
 }
-
+onPageReady(insert_high_quality_html);
 /*
     BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER
 */
@@ -73,11 +73,11 @@ function move_party(ev){
     }
   }
 }
-
+onPageReady(insert_burger_html);
 /*
     MORE STUFF    MORE STUFF    MORE STUFF    MORE STUFF    MORE STUFF    MORE STUFF    MORE STUFF    MORE STUFF
 */
-var cog = console.log;
+var cog = window.console? window.console.log :function(){};
 /**@param{number}k*/
 function rui (k) {
   return Math.trunc(Math.random() * k);
@@ -88,7 +88,7 @@ function alert_II(msg){
   var okb = document.createElement("button");
   okb.classList.add('alert_II');
   okb.textContent = "OK";
-  SIGMA_addEventListener(okb,'click', function (ev) {if (ev&& ev.target&& ev.target.parentElement&& ev.target.parentElement.close) ev.target.parentElement.close();  }, { once: true });
+  SIGMA_addEventListener(okb,'click', function (ev) {if (ev&& ev.target&& ev.target.parentElement&& ev.target.parentElement.close) ev.target.parentElement.close();}, { once: true });
   dog.innerHTML = "";
   dog.insertAdjacentHTML('beforeend', msg);
   dog.appendChild(okb);
@@ -109,14 +109,14 @@ function SIGMA_addEventListener(eventTarget, eventName, eventVector) {
   }
 }
 
-if (Object.defineProperty) {
+if (UPSTANDING_CITIZEN) {
 Object.defineProperty(window, "at_outdex",{
-  get(){
+  get:function(){
     return Boolean(document.getElementById("this_is_outdex"));
   }
 });
 Object.defineProperty(window, "at_chef", {
-  get() {
+  get:function() {
     return Boolean(document.getElementById("actually_chef"));
   }
 });
@@ -146,7 +146,7 @@ function xf_fill_randomly(sval){
 			var nit = xf.elements.namedItem(i);
       if (nit instanceof RadioNodeList) {
         var k = nit.length || 4;
-        xf[i].value = sval ?? rui(k);
+        xf[i].value = (sval !== null && typeof sval !== "undefined") ? sval : rui(k);
       }
     }
   }
@@ -173,7 +173,7 @@ function check_online(callback){
   fetch('/api/users/info',{cache:"no-store"})
   .then(some_json)
   .then(function(jah){return typeof(callback)==='function'&&callback(jah);})
-  .catch(console.error);
+  ['catch'](console.error);
 }
 
 function post_storage(the_store){
@@ -182,7 +182,7 @@ function post_storage(the_store){
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify(the_store)
   })
-  .catch(console.error);
+  ['catch'](console.error);
 }
 
 function get_storage(){
@@ -190,19 +190,19 @@ function get_storage(){
     cache:'no-store'
   })
   .then(some_json)
-  .catch(console.error);
+  ['catch'](console.error);
 }
 
 // some stuff that has to run at page load
 
 function checkIfBargainBin() {
-  let removable_guy = document.getElementById('return_to_bargain_bin');
+  var removable_guy = document.getElementById('return_to_bargain_bin');
   if (window.location.pathname.includes
   && window.location.pathname.includes('/page/bargain-bin/')
   && window.location.pathname !== '/page/bargain-bin/other-links.html') {
     // we are in the bargain bin, but we are near the bottom 10% of the income bracket
     if (!removable_guy) {
-      let insertable =
+      var insertable =
         '<div id="return_to_bargain_bin" style="position:absolute;top:0;left:47%;">\
         <a href="/page/bargain-bin/poverty.html" class="bro">\
           Return to the<br/>Bargain Bin\
@@ -218,7 +218,7 @@ function checkIfBargainBin() {
   }
 }
 window.checkIfBargainBin = checkIfBargainBin;
-setTimeout(checkIfBargainBin, 0);
+onPageReady(checkIfBargainBin);
 
 /**
  * @param {string} functionName 
@@ -255,6 +255,22 @@ function loadScript(url, callback) {
   head.appendChild(script);
 }
 loadScript('/js/modern-kitchen.js', function () {});
+
+function onPageReady(fn) {
+  if (document.addEventListener) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn, false);
+    } else {
+      fn();
+    }
+  } else {
+    if (document.readyState === "complete") {
+      fn();
+    } else {
+      window.attachEvent("onload", fn);
+    }
+  }
+}
 
 /*
     STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE
