@@ -80,7 +80,7 @@ onPageReady(insert_burger_html);
 var cog = window.console? window.console.log :function(){};
 /**@param{number}k*/
 function rui (k) {
-  return Math.trunc(Math.random() * k);
+  return Math.floor(Math.random() * k);
 }
 /**@param {string} msg*/
 function alert_II(msg){
@@ -255,7 +255,9 @@ function loadScript(url, callback) {
   var head = document.getElementsByTagName('head')[0];
   head.appendChild(script);
 }
-loadScript('/js/modern-kitchen.js', function () {});
+if (UPSTANDING_CITIZEN){
+  loadScript('/js/modern-kitchen.js', function () {});  
+}
 
 function onPageReady(fn) {
   if (document.addEventListener) {

@@ -199,32 +199,34 @@ zone
 <script src="/js/cookizza.js"></script>
 <script>
 setTimeout(function(){
-  check_online(jah=>{
+  
+},0);
+function please_comply(){
+  check_online(function(jah){
     if (jah.username){
       var loginame = document.querySelector('#loginfo>div');
-      loginame.innerHTML = `<b>${jah.username}</b>`;
+      loginame.innerHTML = '<b>'+(jah.username)+'</b>';
       var login_anchor = document.querySelector('#loginfo>a');
       login_anchor.innerText = "goto account";
     }
-  });
-},0);
-
-if (at_outdex) {
-  setTimeout(()=>{
+  });  
+  if (typeof at_outdex !== 'undefined' && at_outdex) {
     var party_zone = document.getElementById("party_zone");
     index_mp.parentNode.insertBefore(party_zone, index_mp)
-  },55);
-}
-// start the dvd logo somewhere random,
-// but canonically plausible.
-setTimeout(function() {
-  var whereat = `-${rui(3600)}s`;
+  }    
+  // start the dvd logo somewhere random,
+  // but canonically plausible.
+  var whereat = '-'+(rui(3600))+'s';
 	var dvdbox_x = document.getElementById("dvdbox-x");
 	dvdbox_x.style.animationDelay = whereat;
   var dvdbox_y = document.getElementById("dvdbox-y");
 	dvdbox_y.style.animationDelay = whereat;
+  if (dvdbox_x.firstElementChild
+  && dvdbox_x.firstElementChild.style 
+  && dvdbox_x.firstElementChild.style.display)
   dvdbox_x.firstElementChild.style.display = 'unset';
-});
+}
+onPageReady(please_comply);
 </script>
 </div>
 </body>

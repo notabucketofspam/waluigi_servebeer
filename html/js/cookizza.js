@@ -1,13 +1,18 @@
-if (!document.getElementById("jug")){
-  document.getElementById("cookizza_zone")?.insertAdjacentHTML("afterend",
-`<div id="jug">
-  <div id="jar"></div>
-  <button id="aight" onclick="realhideme()">aight</button>
-  <button id="nah" onclick="hideme()">nah</button>
-</div>`);
+function insertTheCookieBanner() {
+  if (!document.getElementById("jug")) {
+    var cookizza_zone = document.getElementById("cookizza_zone");
+    if (cookizza_zone){
+      document.getElementById("cookizza_zone").insertAdjacentHTML("afterend",
+'<div id="jug">\
+  <div id="jar"></div>\
+  <button id="aight" onclick="realhideme()">aight</button>\
+  <button id="nah" onclick="hideme()">nah</button>\
+</div>');      
+    }
+  }
+  pulljar();
 }
-var jar = document.getElementById('jar');
-var jug = document.getElementById('jug');
+onPageReady(insertTheCookieBanner);
 /**@type string[]*/
 var cookizza_memes = [
   "I would have used your cookies, but the dog beat me over the fence.",
@@ -57,8 +62,16 @@ var cookizza_memes = [
   "This site is a salad. "
 ];
 /**@type number[]*/
-var used = JSON.parse(whichStorage.getItem('used')) ?? [];
-function pulljar () {
+var used = [];
+if (window.whichStorage) {
+  used = JSON.parse(window.whichStorage.getItem('used')) || [];
+}
+function pulljar() {
+  if (!used.includes) {
+    // fix for those ie6 folks out there
+    setjar(rui(cookizza_memes.length));
+    return;
+  }
   if (used.length === cookizza_memes.length - 1) {
     used.splice(0, 1+rui(used.length));
   }
@@ -69,21 +82,27 @@ function pulljar () {
     ++c;
   } while (used.includes(n));
   used.push(n);
-  whichStorage.setItem('used', JSON.stringify(used));
-  jar.innerHTML = cookizza_memes.at(n);
+  if (window.whichStorage) {
+    window.whichStorage.setItem('used', JSON.stringify(used));
+  }
+  setjar(n);
 }
-pulljar();
 function setjar(n) {
-  jar.innerHTML = cookizza_memes.at(n);
+  var jar = document.getElementById('jar');
+  if(jar){
+    jar.innerHTML = cookizza_memes.at? cookizza_memes.at(n): cookizza_memes[n];
+  }
 }
 function hideme () {
-  jug.hidden = true;
-  setTimeout(() => {
-    jug.hidden = false;
+  var jug = document.getElementById('jug');if (!jug) return;
+	jug.setAttribute('style', 'display:none !important;');
+  setTimeout(function()  {
+    jug.removeAttribute('style');
     pulljar();
   }, 1000);
 }
 function realhideme() {
-  jug.hidden = true;
+  var jug = document.getElementById('jug');if (jug)
+  jug.setAttribute('style', 'display:none !important;');
 }
 

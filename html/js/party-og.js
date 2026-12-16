@@ -2,7 +2,7 @@
     SOME HTML    SOME HTML    SOME HTML    SOME HTML    SOME HTML    SOME HTML    SOME HTML    SOME HTML    SOME HTML
 */
 function inject_the_party() {
-  var party_injection_string = (
+  var party_injection_string = 
     '<div id="party_zone">\
   <div id="funk_container" >\
     <input id="funk_button" type="button" value="Start the party">\
@@ -70,7 +70,7 @@ function inject_the_party() {
       <ol id="track_list_now"></ol>\
     </details>\
   </div>\
-</div>');
+</div>';
   var meta_party = null;
   if (document.querySelector) {
     meta_party = document.querySelector("meta.meta_party");
