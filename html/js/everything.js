@@ -102,6 +102,7 @@ function alert_II(msg){
 var UPSTANDING_CITIZEN = !!(window.fetch);
 
 function SIGMA_addEventListener(eventTarget, eventName, eventVector) {
+  if (eventTarget)
   if (eventTarget.addEventListener) {
     eventTarget.addEventListener(eventName, eventVector);
   } else if (eventTarget.attachEvent) {
@@ -246,7 +247,7 @@ function loadScript(url, callback) {
     if (!done && (!this.readyState || this.readyState === 'loaded' || this.readyState === 'complete')) {
       done = true;
       script.onload = script.onreadystatechange = null;
-      if (callback) {
+      if (typeof callback === 'function') {
         callback();
       }
     }
@@ -261,17 +262,35 @@ function onPageReady(fn) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", fn, false);
     } else {
-      fn();
+      typeof fn === 'function' && fn();
     }
   } else {
     if (document.readyState === "complete") {
-      fn();
+      typeof fn === 'function' && fn();
     } else {
       window.attachEvent("onload", fn);
     }
   }
 }
 
+function please_Map(arr, fn) {
+  var result = [];
+  for (var i = 0; i < arr.length; i++) {
+    typeof fn === 'function' && result.push(fn(arr[i], i, arr));
+  }
+  return result;
+}
+function SIGMA_getElementByTagEtClassName(tag, className, root) {
+  var elements = (root || document).getElementsByTagName(tag);
+  var target = ' ' + className + ' ';
+
+  for (var i = 0; i < elements.length; i++) {
+    if ((' ' + elements[i].className + ' ').indexOf(target) !== -1) {
+      return elements[i];
+    }
+  }
+  return null;
+}
 /*
     STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE
 */

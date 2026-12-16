@@ -1,84 +1,98 @@
 /*
     SOME HTML    SOME HTML    SOME HTML    SOME HTML    SOME HTML    SOME HTML    SOME HTML    SOME HTML    SOME HTML
 */
-document.querySelector("meta.meta_party").insertAdjacentHTML('beforebegin',
-`<div id="party_zone">
-  <div id="funk_container" >
-    <input id="funk_button" type="button" value="Start the party">
-    <div class="div_pad_small scrollable_meter" onwheel="update_cycle_amount(event, null)"></div>
-    <div class="funk_meter scrollable_meter" id="another_funk_thing_idk" onwheel="update_cycle_amount(event, null)">
-      <input class="funk_meter_button" type="button" value="&#60;" id="funk_less">
-      <span id="funk_lvl_outer">Funk level: <span id="funk_level">25</span>%</span>
-      <input class="funk_meter_button" type="button" value="&#62;" id="funk_more">
-    </div>
-    <div class="scrollable_meter" onwheel="update_cycle_amount(event, null)" id="giga_funk_message">
-      Right-click to GIGA FUNK
-    </div>
-    <div id="reset_funk_msg" class="scrollable_meter" onwheel="update_cycle_amount(event, null)">
-      Shift+LMB to reset
-    </div>
-    <div class="scrollable_meter" onwheel="update_cycle_amount(event, null)">
-      <div class="funk_meter_box" id="funk_meter_box_prime">
-        <div class="funk_meter_bar" id="fmb_num_0"></div>
-      </div>
-    </div>
-    <div id="funk_meter_box_bravo"></div>
-  </div>
-  <div class="div_pad_small scrollable_meter" onwheel="update_cycle_amount(event, null)" style="height:4px;"></div>
-  <div id="jukebox_container">
-    <audio id="audio_player" hidden></audio>
-    <input id="audio_button" type="button" value="Insert mixtape">
-    <div class="div_pad_small scrollable_meter" onwheel="update_jukebox_volume(event)"></div>
-    <div id="jukebox_track_selection" class="scrollable_meter" onwheel="update_jukebox_volume(event)">
-      <input class="jukebox_track_button" type="button" value="&#60;" id="jukebox_back_track">
-      <span id="change_track">Change track</span>
-      <input class="jukebox_track_button" type="button" value="&#62;" id="jukebox_next_track">
-    </div>
-    <div class="div_pad_small scrollable_meter" onwheel="update_jukebox_volume(event)"></div>
-    <div id="jukebox_which_track">
-      <span class="scrollable_meter offwhite_in_burgmenu" id="jukebox_current_track" onwheel="update_jukebox_volume(event)"></span>
-    </div>
-    <div class="div_pad_small scrollable_meter" id="singular_jukebox_divider"
-         onwheel="update_jukebox_volume(event)"></div>
-    <div id="jukebox_volume_element" class="scrollable_meter" onwheel="update_jukebox_volume(event)">
-      <div id="jukebox_volume_box">
-        <div id="jukebox_volume_bar"></div>
-      </div>
-    </div>
-  </div>
-  <div class="div_pad_small scrollable_meter" id="another_jukebox_divider" onwheel="update_jukebox_volume(event)"></div>
-  <div id="album_area">
-    <span id="scroll_wheel_comment" class="scrollable_meter" onwheel="update_jukebox_volume(event)">(the scroll wheel is your friend)</span>
-    <div class="white_in_burgmenu" id="jukebox_loop_div">
-      <input type="checkbox" id="jukebox_loop_input"/>
-      <label for="jukebox_loop_input" id="loop_word">&#x2112;&#x2134;&#x2134;&wp;</label>
-    </div>
-    <div id="shuffle_or_nah" style="" class="white_in_burgmenu">
-      <input type="checkbox" id="jukebox_shuffle"/>
-      <label id="shuffle_label" for="jukebox_shuffle">&#x1F500;&#xFE0F;</label>
-    </div>
-    <select id="selch">
-      <option value="classic_mode">Classic Jukebox (7)</option>
-      <option value="bsc_prime_cuts">BSC Prime Cuts (204)</option>
-      <option value="pro_playlist">pro playlist (70)</option>
-      <option value="instru_metal">Some metal (132)</option>
-    </select>
-    <div class="white_in_burgmenu" id="change_album_message">Select<br/>playlist</div>
-    <details id="whats_in_this_playlist">
-      <summary>What's in this playlist?</summary>
-      <ol id="track_list_now"></ol>
-    </details>
-  </div>
-</div>`);
-
+function inject_the_party() {
+  var party_injection_string = (
+    '<div id="party_zone">\
+  <div id="funk_container" >\
+    <input id="funk_button" type="button" value="Start the party">\
+    <div class="div_pad_small scrollable_meter" onwheel="update_cycle_amount(event, null)"></div>\
+    <div class="funk_meter scrollable_meter" id="another_funk_thing_idk" onwheel="update_cycle_amount(event, null)">\
+      <input class="funk_meter_button" type="button" value="&#60;" id="funk_less">\
+      <span id="funk_lvl_outer">Funk level: <span id="funk_level">25</span>%</span>\
+      <input class="funk_meter_button" type="button" value="&#62;" id="funk_more">\
+    </div>\
+    <div class="scrollable_meter" onwheel="update_cycle_amount(event, null)" id="giga_funk_message">\
+      Right-click to GIGA FUNK\
+    </div>\
+    <div id="reset_funk_msg" class="scrollable_meter" onwheel="update_cycle_amount(event, null)">\
+      Shift+LMB to reset\
+    </div>\
+    <div class="scrollable_meter" onwheel="update_cycle_amount(event, null)">\
+      <div class="funk_meter_box" id="funk_meter_box_prime">\
+        <div class="funk_meter_bar" id="fmb_num_0"></div>\
+      </div>\
+    </div>\
+    <div id="funk_meter_box_bravo"></div>\
+  </div>\
+  <div class="div_pad_small scrollable_meter" onwheel="update_cycle_amount(event, null)" style="height:4px;"></div>\
+  <div id="jukebox_container">\
+    <audio id="audio_player" hidden></audio>\
+    <input id="audio_button" type="button" value="Insert mixtape">\
+    <div class="div_pad_small scrollable_meter" onwheel="update_jukebox_volume(event)"></div>\
+    <div id="jukebox_track_selection" class="scrollable_meter" onwheel="update_jukebox_volume(event)">\
+      <input class="jukebox_track_button" type="button" value="&#60;" id="jukebox_back_track">\
+      <span id="change_track">Change track</span>\
+      <input class="jukebox_track_button" type="button" value="&#62;" id="jukebox_next_track">\
+    </div>\
+    <div class="div_pad_small scrollable_meter" onwheel="update_jukebox_volume(event)"></div>\
+    <div id="jukebox_which_track">\
+      <span class="scrollable_meter offwhite_in_burgmenu" id="jukebox_current_track" onwheel="update_jukebox_volume(event)"></span>\
+    </div>\
+    <div class="div_pad_small scrollable_meter" id="singular_jukebox_divider"\
+         onwheel="update_jukebox_volume(event)"></div>\
+    <div id="jukebox_volume_element" class="scrollable_meter" onwheel="update_jukebox_volume(event)">\
+      <div id="jukebox_volume_box">\
+        <div id="jukebox_volume_bar"></div>\
+      </div>\
+    </div>\
+  </div>\
+  <div class="div_pad_small scrollable_meter" id="another_jukebox_divider" onwheel="update_jukebox_volume(event)"></div>\
+  <div id="album_area">\
+    <span id="scroll_wheel_comment" class="scrollable_meter" onwheel="update_jukebox_volume(event)">(the scroll wheel is your friend)</span>\
+    <div class="white_in_burgmenu" id="jukebox_loop_div">\
+      <input type="checkbox" id="jukebox_loop_input"/>\
+      <label for="jukebox_loop_input" id="loop_word">&#x2112;&#x2134;&#x2134;&wp;</label>\
+    </div>\
+    <div id="shuffle_or_nah" style="" class="white_in_burgmenu">\
+      <input type="checkbox" id="jukebox_shuffle"/>\
+      <label id="shuffle_label" for="jukebox_shuffle">&#x1F500;&#xFE0F;</label>\
+    </div>\
+    <select id="selch">\
+      <option value="classic_mode">Classic Jukebox (7)</option>\
+      <option value="bsc_prime_cuts">BSC Prime Cuts (204)</option>\
+      <option value="pro_playlist">pro playlist (70)</option>\
+      <option value="instru_metal">Some metal (132)</option>\
+    </select>\
+    <div class="white_in_burgmenu" id="change_album_message">Select<br/>playlist</div>\
+    <details id="whats_in_this_playlist">\
+      <summary>What&#39;s in this playlist?</summary>\
+      <ol id="track_list_now"></ol>\
+    </details>\
+  </div>\
+</div>');
+  var meta_party = null;
+  if (document.querySelector) {
+    meta_party = document.querySelector("meta.meta_party");
+  } else {
+    meta_party = SIGMA_getElementByTagEtClassName('meta', 'meta_party');
+  }
+  if (meta_party) {
+    meta_party.insertAdjacentHTML('beforebegin', party_injection_string);
+  }
+}
 /*
     FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS
 */
 var good_colors = CSS.supports("background-color", "oklch(1 0.4 0)");
 if (good_colors) {
-  var rainbow_rgb = (h) => `oklch(1 0.4 ${h})`;
+  var rainbow_rgb = function(h) {
+    return 'oklch(1 0.4 '+h+')';
+  };
 } else {
-  var rainbow_rgb = (h) => `hsl(${h} 100% 50%`;
+  var rainbow_rgb = function(h) {
+    return 'hsl('+h+' 100% 50%)';
+  };
 }
 
 var cycle_amount = 25;
@@ -88,7 +102,7 @@ var time_circle;
 var funk_button = document.getElementById("funk_button");
 var funk_level = document.getElementById("funk_level");
 var now_cycling = false;
-funk_button.addEventListener("click", toggle_cycling);
+SIGMA_addEventListener(funk_button, "click", toggle_cycling);
 function toggle_cycling(ev){
   if (ev?.shiftKey){
     clear_timers();
@@ -140,7 +154,7 @@ function update_funk_meter_bar(element, delta) {
   element.style.width = ((fmbw_overflow) + "px");
 }
 function spawn_funk_meter_bar(element) {
-  var nu_div = `<div class="funk_meter_bar" id="fmb_num_${fmb_list.length}" style="margin: 4px 0px; width: 0px; background-color: ${element.style.backgroundColor};"></div>`;
+  var nu_div = '<div class="funk_meter_bar" id="fmb_num_'+(fmb_list.length)+'" style="margin: 4px 0px; width: 0px; background-color: '+(element.style.backgroundColor)+';"></div>';
   box_bravo.insertAdjacentHTML("beforeend", nu_div);
 }
 function reset_funk(){
@@ -157,11 +171,12 @@ function reset_funk(){
 var time_handles = [];
 var funk_more = document.getElementById("funk_more");
 var funk_less = document.getElementById("funk_less");
-for (const fb of [funk_more, funk_less]) {
-  fb.addEventListener("mousedown", update_cycle_amount_press);
-  fb.addEventListener("mouseup", update_cycle_amount_press);
-  fb.addEventListener("touchstart", update_cycle_amount_press);
-  fb.addEventListener("touchend", update_cycle_amount_press);
+for (var i = 0; i < [funk_more, funk_less].length; i++) {
+  var fb = [funk_more, funk_less][i];
+  SIGMA_addEventListener(fb,"mousedown", update_cycle_amount_press);
+  SIGMA_addEventListener(fb,"mouseup", update_cycle_amount_press);
+  SIGMA_addEventListener(fb, "touchstart", update_cycle_amount_press);
+  SIGMA_addEventListener(fb, "touchend", update_cycle_amount_press);
 }
 function update_cycle_amount(ev, el) {
   var gca_initial = cycle_amount;
@@ -179,8 +194,9 @@ function update_cycle_amount_press(ev) {
     clearInterval(time_handles.pop());
 }
 function clear_timers(){
-  for (const timer of time_handles)
-    clearInterval(timer);
+  for (var i = 0; i < time_handles.length; i++) {
+    clearInterval(time_handles[i]);
+  }
   time_handles.length = 0;
 }
 
@@ -194,12 +210,12 @@ function giga_funk(which_funk, how_much) {
     _which_funk.dispatchEvent(new Event("mousedown"));
   return "hell yeah";
 }
-funk_button.addEventListener("contextmenu", (ev)=>ev.preventDefault());
-funk_button.addEventListener("auxclick", ()=>giga_funk(funk_more));
-funk_more.addEventListener("contextmenu", (ev)=>ev.preventDefault());
-funk_more.addEventListener("auxclick", ()=>giga_funk(funk_more));
-funk_less.addEventListener("contextmenu", (ev)=>ev.preventDefault());
-funk_less.addEventListener("auxclick", ()=>giga_funk(funk_less));
+SIGMA_addEventListener(funk_button, "contextmenu", function(ev){ev.preventDefault();});
+SIGMA_addEventListener(funk_button, "auxclick", function(){giga_funk(funk_more);});
+SIGMA_addEventListener(funk_more, "contextmenu", function(ev){ev.preventDefault();});
+SIGMA_addEventListener(funk_more, "auxclick", function(){giga_funk(funk_more);});
+SIGMA_addEventListener(funk_less, "contextmenu", function(ev){ev.preventDefault();});
+SIGMA_addEventListener(funk_less, "auxclick", function(){giga_funk(funk_less);});
 
 /*
     JUKEBOX    JUKEBOX    JUKEBOX    JUKEBOX    JUKEBOX    JUKEBOX    JUKEBOX    JUKEBOX    JUKEBOX    JUKEBOX
@@ -245,7 +261,7 @@ function toggle_audio_text(force) {
 }
 function set_audio_playing(){
   if (audio_button.classList.contains("active")){
-    audio_player.play().catch(e=>{});
+    audio_player.play()['catch'](function(){});
     toggle_playing_class(true);
   } else {
     audio_player.pause();
@@ -255,12 +271,13 @@ function set_audio_playing(){
 function toggle_playing_class(force){
   track_list_now.querySelector(".very_active").classList.toggle("playing", force);
 }
-audio_button.addEventListener("click", ev=>{
+SIGMA_addEventListener(audio_button, "click", function(ev){
   toggle_audio_text();
   set_audio_playing();
 });
 
-function toggle_very_active(force){
+function toggle_very_active(force) {
+  if (now_tracks[jukebox_track_index])
   now_tracks[jukebox_track_index].classList.toggle("very_active", force);
   if (force)
     now_tracks[jukebox_track_index].scrollIntoView({block:"nearest",inline:"nearest"});
@@ -286,9 +303,9 @@ function jukebox_change_track(which_way) {
   toggle_very_active(true);
   jukebox_load_audio();
 }
-audio_player.addEventListener("ended", ev=>jukebox_change_track(0));
-jukebox_next_track.addEventListener("click", ev=>jukebox_change_track(1));
-jukebox_back_track.addEventListener("click", ev=>jukebox_change_track(-1));
+SIGMA_addEventListener(audio_player, "ended", function(ev){jukebox_change_track(0);});
+SIGMA_addEventListener(jukebox_next_track, "click", function(ev){jukebox_change_track(1);});
+SIGMA_addEventListener(jukebox_back_track, "click", function(ev){jukebox_change_track(-1);});
 
 var nurnex = /^\d\d\d /;
 function jukebox_load_audio(){
@@ -303,17 +320,17 @@ function jukebox_load_audio(){
 
 var jvb = document.getElementById("jukebox_volume_bar");
 var jve = document.getElementById("jukebox_volume_element");
-jve.addEventListener('pointerdown',(ev)=>{
+SIGMA_addEventListener(jve, 'pointerdown', function(ev){
   set_volobar(ev.offsetX/500);
   jvb.setPointerCapture(ev.pointerId);
   jvb.style.cursor = "grabbing";
 });
-jvb.addEventListener('pointermove', ev=>{
+SIGMA_addEventListener(jvb, 'pointermove', function(ev){
   if (jvb.hasPointerCapture(ev.pointerId)){
     set_volobar(ev.offsetX/500);
   }
 });
-jvb.addEventListener('pointerup', ev=>{
+SIGMA_addEventListener(jvb, 'pointerup', function(ev){
   jvb.releasePointerCapture(ev.pointerId);
   jvb.style.cursor = 'grab';
 });
@@ -341,13 +358,13 @@ function set_volobar(new_volume){
 /*
     JUKEBOX SELECT PLAYLIST    JUKEBOX SELECT PLAYLIST    JUKEBOX SELECT PLAYLIST    JUKEBOX SELECT PLAYLIST
 */
-selch.addEventListener("change",selcho_onchange);
+SIGMA_addEventListener(selch, "change",selcho_onchange);
 function selcho_onchange(ev) {
   jukebox_track_index = 0;
   whichStorage["selch-index"] = ev.target.selectedIndex;
   selcho_playlist(ev.target.value);
 }
-var smap = (s,i)=>`<li value="${i+1}" class>${s.replace(nurnex,'')}</li>`;
+function smap(s,i){return '<li value="'+(i+1)+'" class>'+(s.replace(nurnex,""))+'</li>';};
 function selcho_playlist(nemo){
   jukebox_track_list = album[nemo].track_list;
   current_prefix = album[nemo].prefix;
@@ -355,11 +372,16 @@ function selcho_playlist(nemo){
   if (jukebox_shuffle.checked){
     jukebox_track_index = rui(jukebox_track_list.length);
   }
-  var snapple = jukebox_track_list.map(smap);
-  if (typeof album[nemo].segments !== "undefined"){
+  var snapple = please_Map(jukebox_track_list, smap);
+  if (typeof album[nemo].segments !== "undefined") {
+    /**@type {{[seg:string]:number[]}}*/
+		var segments = album[nemo].segments;
     var splice_offset = 0;
-    for (const [k,v] of Object.entries(album[nemo].segments)){
-      snapple.splice((splice_offset++) + v[0],0,`${v[0]?"<hr/>":""}<b>${k}</b>`);
+    for (var seg in segments) {
+      var k = seg;
+      var v = segments[seg];
+      if (segments.hasOwnProperty(k))
+        snapple.splice((splice_offset++) + v[0],0,''+(v[0]?"<hr/>":"")+'<b>'+(k)+'</b>');
     }
   }
   track_list_now.innerHTML = snapple.join('');
@@ -367,7 +389,7 @@ function selcho_playlist(nemo){
   jukebox_load_audio();
   scroll_tln(true);
 }
-track_list_now.addEventListener("click",ev=>{
+SIGMA_addEventListener(track_list_now, "click",function(ev){
   if (ev.target?.tagName === 'LI'){
     specify_track(ev.target);
   } else if (ev.target?.tagName === 'B'){
@@ -397,19 +419,25 @@ function scroll_tln(to_top){
   }
 }
 var whats_in_this_playlist = document.getElementById("whats_in_this_playlist");
-whats_in_this_playlist.addEventListener("toggle", ev=>ev.newState==="open"&&scroll_tln());
+if (whats_in_this_playlist) {
+  SIGMA_addEventListener(whats_in_this_playlist, "toggle", function (ev) {
+    if (ev.newState === "open") {
+      scroll_tln();
+    }
+  });
+}
 
 /*
     REMEMBER ME    REMEMBER ME    REMEMBER ME    REMEMBER ME    REMEMBER ME    REMEMBER ME    REMEMBER ME    REMEMBER ME
 */
-jukebox_loop_input.addEventListener("change",ev=>{
+SIGMA_addEventListener(jukebox_loop_input,"change",function(ev){
   whichStorage["loop"] = ev.target.checked|0;
   set_audio_loop();
 });
 function set_audio_loop(){
   audio_player.loop = jukebox_loop_input.checked;
 }
-jukebox_shuffle.addEventListener("change",ev=>{
+SIGMA_addEventListener(jukebox_shuffle, "change",function(ev){
   whichStorage["shuffle"] = ev.target.checked|0;
 });
 function remember_me(){
@@ -424,16 +452,17 @@ function remember_me(){
   var do_shuffle = Number(whichStorage.getItem("shuffle")||0);
   jukebox_shuffle.checked = Boolean(do_shuffle);
 }
-setTimeout(remember_me,0);
+onPageReady(remember_me);
 
 /*
     SCROLLING    SCROLLING    SCROLLING    SCROLLING    SCROLLING    SCROLLING    SCROLLING    SCROLLING    SCROLLING
 */
 var scrollable_meter_list = document.getElementsByClassName("scrollable_meter");
-for (const sm of scrollable_meter_list) {
-  sm.addEventListener("mouseover", stop_scrolling_y);
-  sm.addEventListener("mouseout", start_scrolling_y);
-  sm.addEventListener("wheel", check_can_scroll);
+for (var i = 0; i < scrollable_meter_list.length; i++) {
+  var sm = scrollable_meter_list[i];
+  SIGMA_addEventListener(sm, "mouseover", stop_scrolling_y);
+  SIGMA_addEventListener(sm, "mouseout", start_scrolling_y);
+  SIGMA_addEventListener(sm, "wheel", check_can_scroll);
 }
 var full_doc_html = document.documentElement;
 var can_scroll = true;
@@ -474,7 +503,7 @@ var album = {
       "Doot": [139,149],
       "some stuff idk": [149,161],
       "EVGA GTX 1080 FTW": [161,173],
-      "junk": [173,204],
+      "junk": [173,204]
     },
     track_list:["001 Adhesive Wombat - Chodge Darger","002 At Doom's Gate (DOOM E1M1, Eurobeat Remix)","003 Bag Raiders - Shooting Stars","004 Breakbot - Baby I'm Yours","005 Calling (TWEWY)","006 Daft Punk - Harder, Better, Faster, Stronger","007 Danny Baranowsky - Mausoleum Mash","008 Danny Baranowsky - Six Feet Thunder","009 Darude - Sandstorm","010 Dave Rodgers - Deja Vu","011 Duck Sauce - Barbra Streisand","012 Hybrid (TWEWY)","013 Kentaro Ishizaka - Waluigi Pinball (Super Smash Bros Brawl)","014 Linkin Park - Numb (80's Remix)","015 Maurizio De Jorio - Running in the 90's","016 Mystery Skulls - Freaking Out","017 Mystery Skulls - Ghost","018 NOMA - Brain Power","019 Satellite High - The Bus Is Late","020 Sunstroke Project and Olia Tira - Run Away (Moldova)","021 Toby Fox - Core (Undertale)","022 Waluigi Pinball (Eurobeat remix)","023 LamazeP - Triple Baka","024 MikitoP - 39 Music","025 Neon Genesis Evangelion Opening Theme","026 Ievan Polkka","027 LamazeP - Popipo","028 JAM Project - The Hero (One Punch Man Opening Theme)","029 Orangestar - Star Night Snow","030 Caramella - Caramelldansen","031 il vento d'oro (JoJo's Bizarre Adventure)","032 Fukkireta","033 ryo - World is Mine","034 UN Owen Was Her (Touhou)","035 Hachioji P - Kimagure Mercy","036 Akari Nanawo - Useless Angel","037 Someday (TWEWY)","038 DECO 27 - Ai","039 Bad Apple","040 Renai Circulation","041 emon(tes) - Dreamin Chuchu","042 Teto territory","043 Li-Sa-X - Little Wings","044 DECO 27 - HIBANA","045 Crush 40 - Escape From the City","046 Smash Mouth - All Star","047 Smash Mouth - Hot","048 Smash Mouth - Walkin' On The Sun","049 Ween - Ocean Man","050 DMX - X Gon Give It To Ya","051 Eminem - Lose Yourself (Uncensored)","052 NWA - Fuck Tha Police","053 NWA - Straight Outta Compton","054 At Doom's Gate (DOOM E1M1, Mick Gordon 2016)","055 Karl Flodin - Crystal Mines (Clustertruck)","056 Linus - SYS64738 DAYS","057 MASTER BOOT RECORD - AUTOEXEC_BAT","058 MASTER BOOT RECORD - FILES=666","059 MASTER BOOT RECORD - IRQ 10 3DFX","060 Mick Gordon - Rip and Tear (DOOM 2016)","061 RushJet1 - Serris (Metroid Fusion, synth remix)","062 a-ha - Take On Me","063 David Hasselhoff - True Survivor","064 Dead Or Alive - You Spin Me Round","065 Erasure - Chains of Love","066 Marvin Gaye and Tammi Terrell - Ain't No Mountain High Enough","067 Queen - Don't Stop Me Now","068 Rick Astley - Never Gonna Give You Up","069 Talking Heads - Once in a Lifetime","070 Midnight Oil - Run By Night","071 Yes - Roundabout","072 Men at Work - Land Down Under","073 Hawaii Five-O Theme","074 Herbie Hancock - Chameleon","075 dj-Jo - Gourmet Race","076 Snoop Dogg - Smoke Weed Everyday (dubstep remix)","077 Coconut Mall (MKW)","078 Creative Exercise (Mario Paint)","079 LiterallyNoOne - Megalovania but it's in 6-8 Time","080 Kelly Bailey - Apprehension and Evasion (Half-Life 2)","081 Soviet Connections (Grand Theft Auto 4)","082 Jerry Martin and Marc Russo - The Sims Buy Mode 1","083 Kevin DeYoe - The Mall (Zombie Estate 2)","084 Shopping Theme (Little Inferno)","085 Wii Shop Channel","086 Pizza Theme (Spider-Man 2 The Game)","087 Vargskelethor - Beef Zone","088 Vargskelethor - Glass of Milk","089 Chum Drum Bedlum","090 Daler Mehndi - Tunak Tunak Tun","091 Dio - Aye (ft Sef)","092 Japanese Beach (Nintendo DS)","093 Lindsey Stirling and Peter Hollens - The Dovahkiin (TESV)","094 Luis Fonsi - Despacito","095 O-Zone - Dragostea Din Tei (Numa Numa)","096 Super Smash Bros Brawl Main Theme","097 The Red Army Choir - National Anthem Of USSR","098 Theophany - Gravity","099 BTS - ON","100 Quad City DJ's - Space Jam","101 LiterallyNoOne - Golden Sins","102 Big Blue (SSBM)","103 Final Destination (Smash 64)","104 Meta Crystal (Smash 64)","105 At Doom's Gate (DOOM E1M1, 1993)","106 Duke Nukem 3D Main Theme","107 Fearofdark - Rolling Down The Street, In My Katamari","108 Guile's Theme (SF2)","109 Kitsune2 - Rainbow Tylenol","110 Naruto - Artificial Intelligence Bomb","111 Toby Fox - Megalovania","112 Animals As Leaders - Tempting Time","113 At Doom's Gate (DOOM E1M1, RichaadEB and ToxicxEternity)","114 Blotted Science - Narcolepsy","115 Cloudkicker - We're goin' in, We're going down","116 Electrocution 250 - Brainscraper","117 Ghost BC - Miasma","118 Haunted Shores - Harrison Fjord","119 Intervals - Belvedere","120 Intervals - Mata Hari","121 Intervals - Slight of Hand","122 Jason Kui - Polarized","123 Liminal - One's Glow","124 Obscura - Orbital Elements","125 Pomegranate Tiger - Boundless","126 Russian Circles - Arluck","127 Scale The Summit - Atlas Novus","128 TOOL - Triad","129 Vildhjarta - Phobon Nika","130 Seinfeld main theme","131 Biggie Smalls - Come On (ft Thomas the Tank Engine)","132 BotanicSage - Baby Got Cornered","133 BotanicSage - Let It Go, Waluigi","134 RosalinaSama - Skeet Skeet Canyon","135 Shoopfex - Soulja Baka","136 Smash Mouth - All Star (negative harmony remix)","137 Tokyo Megaplex - How Low Can You Smash Bro","138 We Are Number One (LazyTown - The Video Game)","139 Horses in Your Wifi","140 At Doom's Gate (DOOM E1M1, Doot edition)","141 Dream Land 64","142 insaneintherainmusic - Big Blue","143 insaneintherainmusic - Green Hill Zone","144 John Coltrane - Mr P C","145 Laurie Johnson - Happy Go Lively","146 Luigi Raceway (MK64)","147 Monsters Inc theme","148 Pepsi Man Theme","149 Tank (Cowboy Bebop)","150 At Doom's Gate (DOOM E1M1, synthwave cover)","151 Cage The Elephant - Ain't No Rest for the Wicked","152 Drill Queen - Born Depressed","153 Jim's Big Ego - Stress","154 Last Surprise (Persona 5)","155 Lemon Demon - Modify","156 The Heavy - Short Change Hero","157 JEDDI - Heartbeat (Cool Dudes Edition)","158 Mujo - Tokyo Strip Club","159 Minako Hamano and Akira Fujiwara - Underwater Depths (Metroid Fusion)","160 Chon - Pitch Dark","161 Zoo Strategies - Am I Just a Bunch of Particles That Thinks it's a Bunch of Particles","162 Alect Squadron (ACX)","163 At Doom's Gate (DOOM E1M1, guitar cover)","164 Big Blue (F-Zero, remix)","165 Breaking Benjamin - Blow Me Away (Instrumental Version)","166 Fire Youngman (AC2)","167 Golden Forest (1080 Snowboarding)","168 Incubus - Follow (Instrumental)","169 Ken's Theme (Street Fighter V)","170 Mute City (Super Smash Bros Melee)","171 Tetsukazu Nakanishi - Comona","172 Shreddin' (Halo CE)","173 Splattack (guitar cover)","174 I'm so fresh you can suck my nuts","175 Alpharad - Science Museum","176 Castle Crashers Main Theme","177 Gorillaz - Feel Good Inc","178 Lemon Demon - The Ultimate Showdown of Ultimate Destiny","179 Heyeyeyey (the original)","180 Bailey Simone - Crunk Channel","181 DragonForce - Through The Fire And Flames","182 John Cena - The Time is Now","183 Franz Richter - In The Hall Of The Mountain King","184 F O O D C O U R T 97- S H O W C A S E 97","185 Gentle Breeze (Trauma Center 2)","186 John Williams - Cantina Band","187 Lemon Demon - Knife Fight","188 Los Dos Laredos Acordeones","189 Martin O'Donnell and Michael Salvatori - Halo CE Main Theme","190 Martin O'Donnell and Michael Salvatori - Halo Reach Overture","191 More Gun (TF2)","192 Adventure Line (The Stanley Parable)","193 Murray Head - One Night In Bangkok","194 Route 225 (DPP 80's remix)","195 The Pelones - Lancer's Theme","196 Todd Snider - Beer Run","197 Weird Al Yankovic - Hardware Store","198 Turret Wife Serenade (Portal 2)","199 Windows XP Installation Music","200 Saint Seduce - 3 AM","201 Namco Sounds - Schizophrenic","202 Parov Stelar - Chambermaid Swing","203 Zame - Sinnoh Underground (Remastered)","204 Red Vox - Scoot The Burbs"]
   },
