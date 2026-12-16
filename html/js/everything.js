@@ -2,6 +2,13 @@
     INSERT HTML    INSERT HTML    INSERT HTML    INSERT HTML    INSERT HTML    INSERT HTML    INSERT HTML    INSERT HTML
 */
 function insert_high_quality_html(){
+  document.createElement('MAIN');
+  document.createElement('SECTION');
+  document.createElement('DETAILS');
+  document.createElement('SUMMARY');
+  document.createElement('FOOTER');
+  document.createElement('HEADER');
+
   // Welcome to the STEAK zone
   document.body.insertAdjacentHTML("afterbegin",
 '<a href="/" id="return_steak" class="steak_corner" draggable="false">\
@@ -14,7 +21,6 @@ Return to the \
   }
 
   // the footer
-  document.createElement('footer');
   var the_date_we_want = document.lastModified;
   if (Date.prototype.toISOString) {
     the_date_we_want = (new Date(document.lastModified)).toISOString()
@@ -28,7 +34,6 @@ Site maintained by not.a.bucket.of.spam, @ me if something&#x27;s up\
 Last-Modified: <span id="Last-Modified">' + the_date_we_want + '</span>\
 </div>\
 </footer>');
-
   // some header things idk
   document.documentElement.removeAttribute("xmlns");
   document.documentElement.setAttribute("lang", "en");

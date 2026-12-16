@@ -1206,23 +1206,29 @@ div.logged-in-as{
 }
 
 /* IE6 only */
+* html{
+  *zoom:1;
+}
 * html body {
-  background-image: url(about:blank);
-  background-attachment: fixed;
+  *background-image: url(about:blank);
+  *background-attachment: fixed;
 }
 * html .steak_corner {
-  position: absolute;
-  top: expression((ignoreMe = document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop) + 'px');
+  *position: absolute;
+  *top: expression((ignoreMe = document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop) + 'px');
 }
 * html #jug{
-  position: absolute;
-  left: expression(
+  *position: absolute;
+  *left: expression(
     ((document.documentElement.clientWidth || document.body.clientWidth) / 2) - 304 + "px"
   );
-  top: expression(
+  *top: expression(
     (document.documentElement.scrollTop || document.body.scrollTop) +
     (document.documentElement.clientHeight || document.body.clientHeight) -
     this.offsetHeight - 10 + "px"
   );
+}
+main, section, details, summary, footer, header{
+  *display:block;
 }
 
