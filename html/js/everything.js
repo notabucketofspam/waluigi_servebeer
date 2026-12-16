@@ -254,4 +254,137 @@ function loadScript(url, callback) {
   var head = document.getElementsByTagName('head')[0];
   head.appendChild(script);
 }
+loadScript('/js/modern-kitchen.js', function () {});
+
+/*
+    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE    STORAGE
+*/
+function WhichStorage() {
+  var self = this;
+
+  // true: use localStorage
+  // false: use sessionStorage
+  this.__defaultitem = {
+    "username": false,
+    "used": true,
+    "jukebox_track_index": false,
+    "audio_player_volume": false,
+    "selch-index": false,
+    "loop": false,
+    "shuffle": false,
+    "show_cowtools": false,
+    "gain": false,
+    "seinfeld_src": false,
+    "seinfeld_ep": false,
+    "seinfeld_volume": false,
+    "seinfeld_time": false,
+    "seinfeld_size": false,
+    "somelinks": true,
+    "settings": true,
+    "soundboard_gain": true,
+    "soundboard_open": true,
+    "soundboard_lovelist": true,
+    "soundboard_clockbot_enable": true,
+    "soundboard_clockbot_channel_id": true
+  };
+
+  var raw = localStorage.getItem("settings");
+  if (raw === null || typeof raw === "undefined") {
+    raw = sessionStorage.getItem("settings");
+  }
+  var parsed = JSON.parse(raw);
+  this.__item = (parsed !== null && typeof parsed !== "undefined")
+    ? parsed
+    : this.__defaultitem;
+
+  // jank api
+  this.__make_etters = function (name) {
+    var obj = {};
+    obj[name] = {
+      get: function () {
+        return this.__item[name] ? localStorage[name] : sessionStorage[name];
+      },
+      set: function (value) {
+        if (this.__item[name]) {
+          localStorage[name] = value;
+        } else {
+          sessionStorage[name] = value;
+        }
+      },
+      enumerable: true
+    };
+    return obj;
+  };
+
+  this.__update = function (name, boolv) {
+    if (name in self.__item) {
+      var tmp = self.getItem(name);
+      self.removeItem(name);
+      self.__item[name] = boolv;
+      self.setItem(name, tmp);
+    }
+    self.setItem("settings", JSON.stringify(self.__item));
+  };
+
+  // reset all settings if it's missing any keys
+  var keystr = function (o) {
+    return Object.keys(o).sort().join();
+  };
+  if (keystr(this.__item) !== keystr(this.__defaultitem)) {
+    this.__item = this.__defaultitem;
+  }
+
+  for (var name in this.__item) {
+    Object.defineProperties(this, this.__make_etters(name));
+  }
+
+  Object.defineProperties(this, {
+    "__item": { enumerable: false, writable: false },
+    "__make_etters": { enumerable: false, writable: false },
+    "__update": { enumerable: false, writable: false }
+  });
+
+  this.__update();
+}
+
+// sane api
+if (Object.defineProperty) {
+  Object.defineProperty(WhichStorage.prototype, "length", {
+    get: function () {
+      return Object.keys(this.__item).length;
+    }
+  });
+}
+
+WhichStorage.prototype.clear = function () {
+  localStorage.clear();
+  sessionStorage.clear();
+};
+
+WhichStorage.prototype.getItem = function (keyName) {
+  return this.__item[keyName]
+    ? localStorage.getItem(keyName)
+    : sessionStorage.getItem(keyName);
+};
+
+WhichStorage.prototype.key = function (index) {
+  return Object.keys(this.__item)[index];
+};
+
+WhichStorage.prototype.removeItem = function (keyName) {
+  localStorage.removeItem(keyName);
+  sessionStorage.removeItem(keyName);
+};
+
+WhichStorage.prototype.setItem = function (keyName, keyValue) {
+  if (this.__item[keyName]) {
+    localStorage.setItem(keyName, keyValue);
+  } else {
+    sessionStorage.setItem(keyName, keyValue);
+  }
+};
+
+if (window.localStorage && window.sessionStorage && window.JSON && Object.defineProperties) {
+  window.whichStorage = new WhichStorage();
+}
 
