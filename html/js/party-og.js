@@ -170,12 +170,14 @@ function FEATURE_partyInit() {
   }
 
   // scrolling event vectors
-  var scrollable_meter_list = document.getElementsByClassName("scrollable_meter");
-  for (var i = 0; i < scrollable_meter_list.length; i++) {
-    var sm = scrollable_meter_list[i];
-    SIGMA_addEventListener(sm, "mouseover", stop_scrolling_y);
-    SIGMA_addEventListener(sm, "mouseout", start_scrolling_y);
-    SIGMA_addEventListener(sm, "wheel", check_can_scroll);
+  if (document.getElementsByClassName) {
+    var scrollable_meter_list = document.getElementsByClassName("scrollable_meter");
+    for (var i = 0; i < scrollable_meter_list.length; i++) {
+      var sm = scrollable_meter_list[i];
+      SIGMA_addEventListener(sm, "mouseover", stop_scrolling_y);
+      SIGMA_addEventListener(sm, "mouseout", start_scrolling_y);
+      SIGMA_addEventListener(sm, "wheel", check_can_scroll);
+    }
   }
 
   // this is the end of the function
@@ -188,7 +190,7 @@ onPageReady(FEATURE_partyInit);
 /*
     FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS    FUNK NICE COLORS
 */
-var good_colors = CSS.supports("background-color", "oklch(1 0.4 0)");
+var good_colors = window.CSS&& window.CSS.supports&& CSS.supports("background-color", "oklch(1 0.4 0)");
 if (good_colors) {
   var rainbow_rgb = function(h) {
     return 'oklch(1 0.4 '+h+')';
@@ -205,7 +207,7 @@ var long_int;
 var time_circle;
 var now_cycling = false;
 function toggle_cycling(ev){
-  if (ev?.shiftKey){
+  if (ev&&ev.shiftKey){
     clear_timers();
     reset_funk();
     return;
@@ -303,9 +305,9 @@ function clear_timers(){
     GIGA FUNK    GIGA FUNK    GIGA FUNK    GIGA FUNK    GIGA FUNK    GIGA FUNK    GIGA FUNK    GIGA FUNK    GIGA FUNK
 */
 function giga_funk(which_funk, how_much) {
-  var _which_funk = which_funk??funk_more;
-  var _how_much = how_much??39;
-  for(let i=0;i<_how_much;i++)
+  var _which_funk = (which_funk !== null && typeof which_funk !== "undefined") ? which_funk : funk_more;
+  var _how_much = (how_much !== null && typeof how_much !== "undefined") ? how_much : 39;
+  for(var i=0;i<_how_much;i++)
     _which_funk.dispatchEvent(new Event("mousedown"));
   return "hell yeah";
 }
@@ -320,7 +322,7 @@ var classic_jukebox = [
   "Maurizio De Jorio - Running in the 90's.mp3",
   "Mile High Club (JC2).mp3",
   "Noma - Brain Power.mp3",
-  "\u307F\u304D\u3068P - 39\u307F\u3085\u30FC\u3058\u3063\u304F! feat. \u521D\u97F3\u30DF\u30AF.mp3",
+  "\u307F\u304D\u3068P - 39\u307F\u3085\u30FC\u3058\u3063\u304F! feat. \u521D\u97F3\u30DF\u30AF.mp3"
 ];
 var jukebox_track_index = 0;
 var jukebox_track_list = classic_jukebox;
@@ -390,8 +392,9 @@ if (jukebox_loop_input)
 var nurnex = /^\d\d\d /;
 function jukebox_load_audio() {
 	var jukebox_current_track = document.getElementById("jukebox_current_track"); if (!jukebox_current_track) return;
-	var audio_player = document.getElementById("audio_player"); if (!audio_player) return;
-  whichStorage["jukebox_track_index"] = jukebox_track_index;
+  var audio_player = document.getElementById("audio_player"); if (!audio_player) return;
+  if (window.whichStorage)
+    window.whichStorage["jukebox_track_index"] = jukebox_track_index;
   jukebox_current_track.innerText = jukebox_track_list[jukebox_track_index].replace(nurnex,"");
   audio_player["src"]= current_prefix + jukebox_track_list[jukebox_track_index] + current_filetype;
   audio_player.load();
@@ -439,7 +442,9 @@ function set_volobar(new_volume) {
 	var audio_player = document.getElementById("audio_player"); if (!audio_player) return;
   new_volume = Math.min(1, Math.max(new_volume,0));
   audio_player.volume = new_volume;
-  whichStorage["audio_player_volume"] = new_volume;
+  if (window.whichStorage) {
+    window.whichStorage["audio_player_volume"] = new_volume;
+  }
   jukebox_volume_bar.style.width = (audio_player.volume * 500)+"px";
 }
 
@@ -448,7 +453,9 @@ function set_volobar(new_volume) {
 */
 function selcho_onchange(ev) {
   jukebox_track_index = 0;
-  whichStorage["selch-index"] = ev.target.selectedIndex;
+  if (window.whichStorage) {
+    window.whichStorage["selch-index"] = ev.target.selectedIndex;
+}
   selcho_playlist(ev.target.value);
 }
 function smap(s,i){return '<li value="'+(i+1)+'" class>'+(s.replace(nurnex,""))+'</li>';};
@@ -481,9 +488,10 @@ function selcho_playlist(nemo){
 }
 
 function click_tracklistnow(ev) {
-  if (ev.target?.tagName === 'LI'){
+  if (ev&&ev.target)
+  if (ev.target.tagName === 'LI'){
     specify_track(ev.target);
-  } else if (ev.target?.tagName === 'B'){
+  } else if (ev.target.tagName === 'B'){
     specify_track(ev.target.nextElementSibling);
   }
 }
@@ -516,8 +524,10 @@ function scroll_tln(to_top){
 /*
     REMEMBER ME    REMEMBER ME    REMEMBER ME    REMEMBER ME    REMEMBER ME    REMEMBER ME    REMEMBER ME    REMEMBER ME
 */
-function jli_change(ev){
-  whichStorage["loop"] = ev.target.checked | 0;
+function jli_change(ev) {
+  if (window.whichStorage) {
+    window.whichStorage["loop"] = ev.target.checked | 0;
+  }
   set_audio_loop();
 }
 function set_audio_loop() {
@@ -526,23 +536,26 @@ function set_audio_loop() {
   audio_player.loop = jukebox_loop_input.checked;
 }
 function jsb_change(ev) {
-  whichStorage["shuffle"] = ev.target.checked | 0;
+  if (window.whichStorage) {
+    window.whichStorage["shuffle"] = ev.target.checked | 0;
+  }
 }
 function remember_me(){
-  set_volobar(Number(whichStorage.getItem("audio_player_volume")||0.15));
-  jukebox_track_index = Number(whichStorage.getItem("jukebox_track_index")||0);
-  var sid = Number(whichStorage.getItem("selch-index") | 0);
+  if (!window.whichStorage)return;
+  set_volobar(Number(window.whichStorage.getItem("audio_player_volume")||0.15));
+  jukebox_track_index = Number(window.whichStorage.getItem("jukebox_track_index")||0);
+  var sid = Number(window.whichStorage.getItem("selch-index") | 0);
   var selch = document.getElementById("selch");
   if (selch) {
     selch[sid].selected = true;
     selcho_playlist(selch[sid].value);
   }
-  var do_loop = Number(whichStorage.getItem("loop") || 0);
+  var do_loop = Number(window.whichStorage.getItem("loop") || 0);
   var jukebox_loop_input = document.getElementById("jukebox_loop_input");
 	if (jukebox_loop_input)
     jukebox_loop_input.checked = Boolean(do_loop);
   set_audio_loop();
-  var do_shuffle = Number(whichStorage.getItem("shuffle") || 0);
+  var do_shuffle = Number(window.whichStorage.getItem("shuffle") || 0);
   var jukebox_shuffle = document.getElementById("jukebox_shuffle");
   if (jukebox_shuffle) {
     jukebox_shuffle.checked = Boolean(do_shuffle);
