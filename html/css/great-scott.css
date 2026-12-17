@@ -106,7 +106,7 @@ a.shortcut::after{
 /*
     BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER
 */
-#burger {
+#burger, .burgerlike {
   display:block;
   width: 57px;
   height:57px;
@@ -125,13 +125,13 @@ a.shortcut::after{
   user-select:none;
   cursor:default;
 }
-#burger:hover{
+#burger:hover, .burgerlike:hover {
   background-color:#ddd;
 }
-#burger:active, #burger:focus{
+#burger:active, #burger:focus, .burgerlike:active, .burgerlike:focus {
   background-color:#ccc;
 }
-#burgmenu {
+#burgmenu, .burgmenulike {
   margin-left:0px;
   margin-top:57px;
   width:210px;

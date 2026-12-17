@@ -53,7 +53,8 @@ async function chefinate() {
         'burger', 'burgmenu', 'mimog',
         'index_mp','burgmenu_mp',
         'this_is_outdex','actually_chef',
-				'welcome_steak', 'return_steak'
+        'welcome_steak', 'return_steak',
+        'hoverboots',
       ];
 			const chonkers = Array.from(document.body.children);
 			for (const chonk of chonkers) {
@@ -86,7 +87,17 @@ async function chefinate() {
       let modernkitchen = document.querySelector('script[src="/js/modern-kitchen.js"]');
       if (modernkitchen) {
         document.body.insertBefore(modernkitchen, null);
-      } else {/*unreachable (probably) */}
+      } else {/*unreachable (probably) */ }
+      // same thing for cowspace
+      let cowspace_script = document.querySelector('script[src="/js/cowspace.js"]');
+      if (cowspace_script) {
+        document.body.insertBefore(cowspace_script, null);
+      } else {
+        // no cowspace?
+        const theCowspace = document.createElement('script');
+        theCowspace.setAttribute('src', '/js/cowspace.js');
+				document.body.appendChild(theCowspace);
+      }
 
       // find any spare scripts in the head
 			let spareScriptParts = Array.from(document.head.querySelectorAll('script[src]'));
