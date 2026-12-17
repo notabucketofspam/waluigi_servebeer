@@ -2,13 +2,6 @@
     INSERT HTML    INSERT HTML    INSERT HTML    INSERT HTML    INSERT HTML    INSERT HTML    INSERT HTML    INSERT HTML
 */
 function insert_high_quality_html(){
-  document.createElement('MAIN');
-  document.createElement('SECTION');
-  document.createElement('DETAILS');
-  document.createElement('SUMMARY');
-  document.createElement('FOOTER');
-  document.createElement('HEADER');
-
   // Welcome to the STEAK zone
   document.body.insertAdjacentHTML("afterbegin",
 '<a href="/" id="return_steak" class="steak_corner" draggable="false">\
@@ -66,7 +59,8 @@ function move_party(ev){
   var bmp = document.getElementById("burgmenu_mp");
   var burgmenu = document.getElementById("burgmenu");
   var party_zone = document.getElementById("party_zone");
-  
+
+    if (imp && bmp && party_zone && burgmenu)
   if (ev.newState === "open") {
     if (imp) {
       // take the party and hoist it up to the menu
@@ -485,6 +479,12 @@ if (window.localStorage && window.sessionStorage && window.JSON && Object.define
     we have to do the onPageReady down here for logistical reasons
 */
 onPageReady(function () {
+  document.createElement('MAIN');
+  document.createElement('SECTION');
+  document.createElement('DETAILS');
+  document.createElement('SUMMARY');
+  document.createElement('FOOTER');
+  document.createElement('HEADER');
   insert_high_quality_html();
   insert_burger_html();
   checkIfBargainBin();

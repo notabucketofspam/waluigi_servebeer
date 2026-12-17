@@ -142,6 +142,9 @@ async function attempt_reset_sins(ev) {
     }
   }
   document.body.style.backgroundColor = "";
+  if (!(document.getElementById('party_zone')) && typeof window.FEATURE_partyInit === 'function') {
+    window.FEATURE_partyInit();
+  }
 }
 
 FEATURE_COWSPACE();
