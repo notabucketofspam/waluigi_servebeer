@@ -4,18 +4,11 @@
 var embedded_cowspace = `
 <div id="hoverboots">
 <link href="/css/hoverboots.css" type="text/css" rel="stylesheet"/>
-  <div id="cowspace">
-    <label id="label-for-cowbox" for="cowbox" hidden>
-      <input hidden id="cowbox" type="checkbox"/>
-      show cowtools?
-    </label>
-    <button hidden id="quit-x" data-onclick="location.assign(hashgrab())" title="leave the new S.P.A.M.">x</button>
-    <button class="" id="cowbtn" title="show cowtools?" popovertarget="cowtools">
-      <img alt="cow tools" src="/resource/cow_tools.png" draggable="false"/>
-    </button>
-  </div>
+  <button class="burgerlike" id="cowbtn" title="show cowtools?" popovertarget="cowtools">
+    <img alt="cow tools" src="/resource/cow_tools.png" draggable="false"/>
+  </button>
   <div id="cowtools" class="getitouttahere" popover>
-    <div>only the highest-quality meats are selected for serving on waluigi-servebeer.com</div>
+    <div style="text-align:center">only the highest-quality meats are selected for serving on waluigi-servebeer.com</div>
     <button id="dinner_button" title="did you bring a big enough plate for dinner, son?">plate</button>
     <button id="wolfjerkeytm_button" title="wolfjerkeytm">wolfjerkey&#8482;</button>
     <button id="meateater" title="plagiarism, grand theft, and fraud">prime cuts</button>
@@ -46,20 +39,6 @@ function FEATURE_COWSPACE() {
   if (teethfeeder instanceof HTMLButtonElement) {
 		teethfeeder.addEventListener("click", attempt_reset_sins);
   }
-
-  /**@type HTMLInputElement*/
-  // var cowbox = document.getElementById('cowbox');
-  // if (cowbox instanceof HTMLInputElement) {
-  //   cowbox.addEventListener('change', Bev_cowbtn_click);
-  //   if (typeof whichStorage!=="undefined" && whichStorage.getItem("show_cowtools") | 0) {
-  //     // show_cowtools();
-  //     cowbox.checked = true;
-  //   }
-  // }
-  // var cowbtn = document.getElementById('cowbtn');
-  // if (cowbtn instanceof HTMLButtonElement) {
-		// // cowbtn.addEventListener('click', Bev_cowbtn_click);
-  // }
 
 } // this is the end of the function
 window['FEATURE_COWSPACE'] = FEATURE_COWSPACE;
@@ -118,6 +97,10 @@ async function stupid_meateater(ev) {
     if(c++ > 2011) break; // hehe
   }
   burgmenu.togglePopover();
+  var cowtools = document.getElementById('cowtools');
+  if (cowtools&& typeof cowtools.togglePopover === 'function') {
+    cowtools.togglePopover();
+  }
 }
 
 var wolfjerkeytm = "<u>Meat #3: Wolf Jerkey&#8482;</u> I think that Wolf Jerkey&#8482; is pretty good. And I'm not just saying that. What makes Wolf Jerkey&#8482; special is the ingredients. Wolf Jerkey&#8482; is made with 100% Real Wolf Meat&#8482; and 100% Real Honey&#8482;. That's what makes Wolf Jerkey&#8482; special. Preorders available now.";
@@ -143,6 +126,10 @@ function become_wolfjerkeytm(ev){
     if(c++ > 2020) break; // hehehe
   }
   burgmenu.togglePopover();
+  var cowtools = document.getElementById('cowtools');
+  if (cowtools && typeof cowtools.togglePopover === 'function') {
+    cowtools.togglePopover();
+  }
   document.getElementById('welcome_steak')?.setAttribute("hidden", "true");
 }
 

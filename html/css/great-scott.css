@@ -106,7 +106,7 @@ a.shortcut::after{
 /*
     BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER    BURGER
 */
-#burger, .burgerlike {
+#burger {
   display:block;
   width: 57px;
   height:57px;

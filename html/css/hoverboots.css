@@ -1,88 +1,53 @@
 div#hoverboots {
-	position: fixed;
-	top: 0px;
-	left: 60px;
-	z-index: 11;
-
-	#cowtools {
-		display: inline-block;
-		margin-left: 0.5ch;
-		position: relative;
-		top: -5px;
-		background-color:#fffa;
-		border:#000 3px solid;
-	}
-
-	.getitouttahere {
-		/*display: none !important;*/
-	}
-
-	#cowspace {
-		white-space: nowrap;
-		display: block;
-		user-select: none;
-	}
-
-	#label-for-cowbox {
-		font-style: italic;
-		cursor: pointer;
-	}
-
-	#cowbox {
-		height: 10px;
-		accent-color: red;
-		vertical-align: bottom;
-		cursor: pointer;
-	}
-
-	#quit-x {
-		border: outset #fcc 3px;
-		background-color: #faa;
-		font-family: math;
-		padding: 0px;
-		width: 20px;
-		height: 20px;
-		vertical-align: bottom;
-		user-select: none;
-		cursor: default;
-	}
-
-		#quit-x:hover {
-			border-color: #ebb;
-			background-color: #e99;
-		}
-
-		#quit-x:active {
-			border-color: #daa;
-			background-color: #d88;
-		}
-
 	#cowbtn {
+		display: block;
 		width: 57px;
 		height: 57px;
 		padding: 0px;
+		position: fixed;
+		left: 60px;
+		top: 0px;
+		z-index: 11;
 		background-color: #eee;
 		border: outset #eee 3px;
 		cursor: default;
 	}
 
-		#cowbtn > * {
+		#cowbtn > img {
+			margin: auto;
+			display: block;
+			user-select: none;
 			cursor: default;
 		}
 
 		#cowbtn:hover {
 			background-color: #ddd;
-			/*border-color: #ddd;*/
 		}
 
 		#cowbtn:active, #cowbtn:focus {
 			background-color: #ccc;
-			/*border-color: #ccc;*/
 		}
-}
 
-@media (min-width:12in) {
-	div#hoverboots {
-		left: calc((100vw - 12in)/2 + 60px);
+	#cowtools {
+		margin-left: 0px;
+		margin-top: 57px;
+		width: 210px;
+		padding-left: 5px;
+		height: 273px;
+		overflow: visible;
+		border: 3px solid black;
+	}
+	#cowtools[popover]:popover-open{
+		display:flex;
+		flex-flow:column;
+		align-items:flex-start;
+		column-gap:4px;
+		row-gap:4px;
+	}
+
+	@media (min-width:12in) {
+		#cowbtn, #cowtools {
+			left: calc((100vw - 12in)/2 + 60px);
+		}
 	}
 }
