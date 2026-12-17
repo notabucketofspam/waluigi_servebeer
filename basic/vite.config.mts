@@ -4,10 +4,10 @@ export default defineConfig({
   define: {
     'process.env.NODE_ENV': JSON.stringify('production')
   },
-  input: "src/soundboard/collection-agency.ts",
+  input: "src/page/soundboard/collection-agency.ts",
   build: {
     target: 'esnext',
-    outDir: '../html/dist/soundboard',
+    outDir: '../html/dist/page/soundboard',
     sourcemap:true,
 		assetsDir: ".",
     emptyOutDir: true,
@@ -25,6 +25,6 @@ export default defineConfig({
     },
   },
   oxc: {
-		"embeddedLanguageFormatting": "off"
+		
   }
 });

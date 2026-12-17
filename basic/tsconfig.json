@@ -1,6 +1,6 @@
 {
   "exclude": [
-    "src/soundboard"
+    "src/page/soundboard"
   ],
   "include": [
     "src"
