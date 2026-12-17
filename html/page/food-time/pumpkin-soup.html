@@ -33,17 +33,37 @@ h2, h1, h3, h4{
 h1, h3{
   font-variant:small-caps;
 }
+	div#user-reviews {
+		display: flex;
+		flex-direction: row;
+		column-gap: 3ch;
+    row-gap:1lh;
+		margin-top: 1lh;
+		align-items: flex-start;
+		flex-wrap: wrap;
+	}
+div.user-review{
+  max-width:2in;
+  text-align:center;
+  border-color:#000;
+  border-style:double;
+  border-width:3px;
+  background-color:#fef;
+  font-style:italic;
+  font-weight:bold;
+  padding:3px;
+}
 </style>
 </head>
 <body>
 <div id="entree" class="sef lard">
 
-<h3 class="lube lard">How To Cook</h4>
+<h3 class="lube lard">How To Cook</h3>
 <h1 class="lube lard">Pumpkin Soup</h1>
 <div class="lube lard">Prepared by Chef @notamacuser</div>
 
 <br/>
-
+<div id="main_course">
 Aight so like here's the deal
 <h2>To make pumpkin soup your gonna need</h2>
 <ul>
@@ -143,9 +163,26 @@ Not Optional:
   <li>"<em>That looks really good</em>"</li>
 </ul>
 </div>
+<hr/>
+<div>
+  <h2>User Reviews</h2>
+  <div id="user-reviews">
+    <div class="user-review">
+      Incredible<br/>&starf;&starf;&starf;&starf;&starf;
+    </div>
+    <div class="user-review">
+      Made me laugh and cry. A little something for everyone.
+    </div>
+    <div class="user-review">
+      Really made me feel like pumpkin soup
+    </div>
+  </div>
+</div>
+</div>
 
 <script src="/js/everything.js"></script>
 <script>
+/*@ts-ignore*/
 function Bev_unsecret(ev){
   const target = ev?.target;
   if (target && true){
