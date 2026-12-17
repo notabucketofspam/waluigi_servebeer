@@ -135,6 +135,13 @@ function become_wolfjerkeytm(ev){
 
 /**@param{PointerEvent}ev */
 async function attempt_reset_sins(ev) {
+  var rst_pin = ev.target;
+  if (rst_pin instanceof HTMLButtonElement){
+    rst_pin.setAttribute('disabled','');
+    setTimeout(function(){
+      rst_pin.removeAttribute('disabled');
+    }, 100);
+  }
   if (typeof window.consume_II === "function") {
     await window.consume_II(window.location.pathname);
     if (typeof window.checkIfBargainBin === 'function') {
