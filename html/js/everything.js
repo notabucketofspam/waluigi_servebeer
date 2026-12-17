@@ -10,12 +10,15 @@ Return to the \
   zone\
 </a>');
   if (document.getElementById('welcome_steak')) {
-    document.getElementById('return_steak').setAttribute('hidden', '');
+    var return_steak = document.getElementById('return_steak');
+    if (return_steak) {
+      return_steak.setAttribute('hidden', '');
+    }
   }
 
   // the footer
   var the_date_we_want = document.lastModified;
-  if (Date.prototype.toISOString) {
+  if (typeof Date.prototype.toISOString === "function") {
     the_date_we_want = (new Date(document.lastModified)).toISOString()
   }
   document.body.insertAdjacentHTML("beforeend",
@@ -53,7 +56,7 @@ function insert_burger_html() {
   document.body.appendChild(burgmenu);
 	SIGMA_addEventListener(burgmenu, "beforetoggle", move_party);
 }
-/**@param{PopoverEvent}ev */
+/**@param{ToggleEvent}ev */
 function move_party(ev){
   var imp = document.getElementById("index_mp");
   var bmp = document.getElementById("burgmenu_mp");
@@ -67,7 +70,7 @@ function move_party(ev){
       burgmenu.insertBefore(party_zone, bmp);
     }
   } else {
-    if (imp) {
+    if (imp && imp.parentNode) {
       // put the party back where it belongs
       imp.parentNode.insertBefore(party_zone, imp);
     }
@@ -88,7 +91,10 @@ function alert_II(msg){
   var okb = document.createElement("button");
   okb.classList.add('alert_II');
   okb.textContent = "OK";
-  SIGMA_addEventListener(okb,'click', function (ev) {if (ev&& ev.target&& ev.target.parentElement&& ev.target.parentElement.close) ev.target.parentElement.close();}, { once: true });
+  SIGMA_addEventListener(okb, 'click', function (ev) {
+    if (ev && ev.target && ev.target.parentElement && ev.target.parentElement.close)
+      ev.target.parentElement.close();
+  }, { once: true });
   dog.innerHTML = "";
   dog.insertAdjacentHTML('beforeend', msg);
   dog.appendChild(okb);
@@ -101,11 +107,17 @@ function alert_II(msg){
 
 var UPSTANDING_CITIZEN = !!(window.fetch);
 
-function SIGMA_addEventListener(eventTarget, eventName, eventVector) {
+/**
+ * @param {EventTarget} eventTarget
+ * @param {string} eventName
+ * @param {EventListenerOrEventListenerObject} eventVector 
+ * @param {AddEventListenerOptions|boolean=} options
+ */
+function SIGMA_addEventListener(eventTarget, eventName, eventVector, options) {
   if (eventTarget)
   if (eventTarget.addEventListener) {
-    eventTarget.addEventListener(eventName, eventVector);
-  } else if (eventTarget.attachEvent) {
+    eventTarget.addEventListener(eventName, eventVector, options);
+  } else if (typeof eventTarget.attachEvent === "function") {
     eventTarget.attachEvent("on" + eventName, eventVector);
   }
 }
@@ -124,7 +136,9 @@ Object.defineProperty(window, "at_chef", {
 }
 
 function popsize(win, hin){
-  return 'popup,width=' + win + ',height=' + hin + ',left='+ ((window.screen.availWidth - win) / 2) +',top='+((window.screen.availHeight - hin)/2);
+  return 'popup,width=' + win + ',height=' + hin + ',left=' +
+    ((window.screen.availWidth - win) / 2) + ',top=' +
+    ((window.screen.availHeight - hin) / 2);
 }
 function xfsub() {
   var great = window.open('', 'result',popsize(800, 600));
@@ -233,8 +247,9 @@ function windogManager(functionName) {
     }
   }
 }
-
-/**thanks gemini */
+/**@param {string} url 
+ * @param {callback_generic} callback
+ */
 function loadScript(url, callback) {
   var script = document.createElement('script');
   script.type = 'text/javascript';
@@ -267,6 +282,9 @@ if (!window.cancelAnimationFrame) {
     clearTimeout(id);
   };
 }
+/**@param {()=>boolean} checkFn
+ * @param {callback_generic} callback
+ */
 function waitFor(checkFn, callback) {
   if (checkFn()) {
     callback();
@@ -276,7 +294,7 @@ function waitFor(checkFn, callback) {
     }, 50);
   }
 }
-
+/**@param {callback_generic} fn */
 function onPageReady(fn) {
   if (document.addEventListener) {
     if (document.readyState === "loading") {
@@ -292,7 +310,9 @@ function onPageReady(fn) {
     }
   }
 }
-
+/**@param {*[]} arr 
+ * @param {(item:*, index:number, array:*[])=>*} fn 
+ */
 function please_Map(arr, fn) {
   var result = [];
   for (var i = 0; i < arr.length; i++) {
@@ -300,6 +320,11 @@ function please_Map(arr, fn) {
   }
   return result;
 }
+/**
+ * @param {string} tag
+ * @param {string} className 
+ * @param {Element=} root 
+ */
 function SIGMA_getElementByTagEtClassName(tag, className, root) {
   var elements = (root || document).getElementsByTagName(tag);
   var target = ' ' + className + ' ';
@@ -473,6 +498,7 @@ WhichStorage.prototype.setItem = function (keyName, keyValue) {
 
 if (window.localStorage && window.sessionStorage && window.JSON && Object.defineProperties) {
   window.whichStorage = new WhichStorage();
+	var whichStorage = window.whichStorage;
 }
 
 /*
@@ -492,3 +518,7 @@ onPageReady(function () {
 if (UPSTANDING_CITIZEN) {
   loadScript('/js/modern-kitchen.js', function () {});
 }
+
+/**
+ * @typedef {(...x:*[])=>*} callback_generic
+ */
